@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayo Pacaran 🌸</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e7,#fff0f5);
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    text-align:center;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.15);
+}
+
+h1{
+    color:#ff4f87;
+}
+
+.btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+
+#no{
+    background:#ff4f87;
+    color:white;
+    position:absolute;
+}
+
+.flower{
+    position:absolute;
+    font-size:30px;
+    animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌸 Ayo Pacaran 🌸</h1>
+    <p>Aku suka sama kamu ❤️</p>
+
+    <button id="yes" class="btn">Ya</button>
+    <button id="no" class="btn">Tidak</button>
+
+    <h2 id="msg"></h2>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("msg");
+
+let count = 0;
+
+noBtn.addEventListener("mouseover", () => {
+    count++;
+
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    yesBtn.style.transform = `scale(${1 + count*0.15})`;
+
+    if(count >= 6){
+        noBtn.style.display = "none";
+        yesBtn.style.transform = "scale(2)";
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    msg.innerHTML = "💖 Yeay! Makasih sudah memilih Ya 💖";
+});
+
+// bunga jatuh
+for(let i=0;i<20;i++){
+    let flower=document.createElement("div");
+    flower.className="flower";
+    flower.innerHTML="🌸";
+    flower.style.left=Math.random()*100+"vw";
+    flower.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(flower);
+}
+</script>
+
+</body>
+</html>
